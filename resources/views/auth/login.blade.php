@@ -30,25 +30,27 @@
             <h2>Login</h2>
             <p>Entre na sua conta para continuar.</p>
         </header>
-        @if(!empty($erros))
+        @if ($errors->any())
             <div class="login__error" role="alert">
-                @foreach ($erros as $erro)
-                <p>{{ $erro }}</p> 
+                @foreach ($errors->all() as $erro)
+                    <p>{{ $erro }}</p>
                 @endforeach
             </div>
         @endif
         <form 
             class="login__form"
-            action=""
-            {{-- VERIFICAR COMO IMPLEMENTAR 📍📍📍 --}}
+            action="{{ route('login.autenticar') }}"
+            method="POST"
         >
+            @csrf 
+            {{-- gera token de proteção contra requisições forjadas --}}
             <div class="form-group">
                 <label for="email">E-mail</label>
                 <input 
                     type="email"
                     id="email"
                     name="email"
-                    value="{{-- Verificar como implementar 📍📍📍 --}}"
+                    value="{{ old('email') }}"
                     placeholder="Digite seu e-mail"
                     autocomplete="email"
                     required
