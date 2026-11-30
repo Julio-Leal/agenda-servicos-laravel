@@ -56,16 +56,18 @@
             </svg>
             <span>Clientes</span>
         </a>
-            {{-- inserir código 📍📍--}}
-            <a href="#" class="nav-item" data-pagina="usuarios">
+        {{-- Verifica se o user atenticado é um adm 📍📍--}}
+        @if (auth()->user()->tipo === 'administrador')
+            <a href="{{ route('usuarios.index') }}" class="nav-item" data-pagina="usuarios">
                 <svg viewBox="0 0 24 24" fill="black" aria-hidden="true">
                     <circle cx="12" cy="8" r="3"></circle>
                     <path d="M5 20a7 7 0 0 1 14 0"></path>
                 </svg>
                 <span>Usuários</span>
-                <span title="Disponível apenas para ADM">(Adm olny)</span>
+                <span title="Disponível apenas para ADM"></span>
             </a>
-        {{-- inserir código 📍📍--}}
+        @endif
+        {{-- Verifica se o user atenticado é um adm 📍📍--}}
 
         <a href="#" class="nav-item" data-pagina="configuracoes">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
