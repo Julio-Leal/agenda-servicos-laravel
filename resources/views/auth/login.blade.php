@@ -36,7 +36,7 @@
                     <h2>Login</h2>
                     <p>Entre na sua conta para continuar.</p>
                 </header>
-                @if(!empty($erros)):
+                @if(!empty($erros))
                     <div class="login__error" role="alert">
                         @foreach ($erros as $erro):
                         <p>{{ $erro }}</p> 
@@ -63,7 +63,7 @@
                     <div class="form-group">
                         <label for="senha">Senha</label>
                         <input 
-                            type=""
+                            type="password"
                             id="senha"
                             name="senha"
                             placeholder="Digite sua senha"
