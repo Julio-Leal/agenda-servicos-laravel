@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\UsuarioController;
+
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LoginController::class, 'index']);
@@ -14,7 +16,7 @@ Route::middleware('auth')->group(function () {
     })->name('dashboard');
 
     Route::middleware('tipo:administrador')->group(function () {
-        // Rotas de gerenciamento de usuários
+        Route::get('/usuarios', [UsuarioController::class, 'index'])
+            ->name('usuarios.index');
     });
-
 });
