@@ -32,7 +32,7 @@
         </header>
         @if(!empty($erros))
             <div class="login__error" role="alert">
-                @foreach ($erros as $erro):
+                @foreach ($erros as $erro)
                 <p>{{ $erro }}</p> 
                 @endforeach
             </div>
