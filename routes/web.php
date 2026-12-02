@@ -24,5 +24,11 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/usuarios/create', [UsuarioController::class, 'create'])
             ->name('usuarios.create');
+
+        Route::get('/usuarios/{usuario}/edit', [UsuarioController::class, 'edit'])
+            ->name('usuarios.edit');
+
+        Route::put('/usuarios/{usuario}', [UsuarioController::class, 'update'])
+            ->name('usuarios.update');
     });
 });
