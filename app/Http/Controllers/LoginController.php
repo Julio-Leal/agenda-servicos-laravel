@@ -31,4 +31,11 @@ class LoginController extends Controller
             'email' => 'E-mail ou senha incorretos.',
         ])->onlyInput('email');
     }
+
+    public function sair(Request $request) {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('login');
+    }
 }
