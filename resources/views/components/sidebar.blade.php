@@ -12,7 +12,7 @@
 
     <nav class="sidebar__nav">
 
-        <a href="#" class="nav-item nav-item--active" data-pagina="dashboard">
+        <a href="{{ route('dashboard') }}" class="nav-item nav-item--active" data-pagina="dashboard">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <rect x="4" y="4" width="6" height="6" rx="1"></rect>
                 <rect x="14" y="4" width="6" height="6" rx="1"></rect>
