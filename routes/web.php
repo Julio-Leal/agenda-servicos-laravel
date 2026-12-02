@@ -15,6 +15,9 @@ Route::middleware('auth')->group(function () {
         return view('dashboard.index');
     })->name('dashboard');
 
+    Route::post('/logout', [LoginController::class, 'sair'])
+    ->name('logout');
+
     Route::middleware('tipo:administrador')->group(function () {
         Route::get('/usuarios', [UsuarioController::class, 'index'])
             ->name('usuarios.index');
