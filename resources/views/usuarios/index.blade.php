@@ -77,11 +77,11 @@
                             <td>
                                 <a
                                     href="{{ route('usuarios.edit', $usuario) }}"
-                                    class="secondary-button"
+                                    class="secondary-button edit"
                                 >
                                     Editar
                                 </a>
-
+{{-- 
                                 <form
                                     method="POST"
                                     action="{{ route('usuarios.destroy', $usuario) }}"
@@ -91,11 +91,11 @@
 
                                     <button
                                         type="submit"
-                                        class="secondary-button"
+                                        class="secondary-button delete"
                                     >
                                         Excluir
                                     </button>
-                                </form>
+                                </form> --}}
                             </td>
                         </tr>
                     @endforeach
