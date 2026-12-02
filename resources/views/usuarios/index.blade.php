@@ -26,6 +26,12 @@
     </div>
 @endif
 
+@if (session('error'))
+    <div role="alert">
+        {{ session('error') }}
+    </div>
+@endif
+
 <section class="content-card">
 
     <div class="content-card__header">
@@ -81,21 +87,21 @@
                                 >
                                     Editar
                                 </a>
-{{-- 
+
                                 <form
                                     method="POST"
                                     action="{{ route('usuarios.destroy', $usuario) }}"
+                                    class="temp-teste"
                                 >
                                     @csrf
                                     @method('DELETE')
-
                                     <button
                                         type="submit"
                                         class="secondary-button delete"
                                     >
                                         Excluir
                                     </button>
-                                </form> --}}
+                                </form>
                             </td>
                         </tr>
                     @endforeach
