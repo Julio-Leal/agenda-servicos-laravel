@@ -80,13 +80,17 @@
     </nav>
 
     <div class="sidebar__footer">
-        <a href="#" class="logout-button">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M10 17l5-5-5-5"></path>
-                <path d="M15 12H3"></path>
-                <path d="M13 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"></path>
-            </svg>
-            <span>Sair</span>
-        </a>
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+
+            <button type="submit" class="logout-button">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M10 17l5-5-5-5"></path>
+                    <path d="M15 12H3"></path>
+                    <path d="M13 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"></path>
+                </svg>
+                <span>Sair</span>
+            </button>
+        </form>
     </div>
 </aside>
