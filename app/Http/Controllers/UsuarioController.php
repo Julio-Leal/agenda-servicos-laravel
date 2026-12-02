@@ -83,4 +83,17 @@ class UsuarioController extends Controller
             ->with('success', 'Usuário atualizado com sucesso!');
     }
 
+    public function destroy(User $usuario) {
+        if($usuario->id === auth()->id()) {
+            return redirect()
+                ->route('usuarios.index')
+                ->with('error', 'Não é possível realizar esta exclusão.');
+        }
+
+        $usuario->delete();
+
+        return redirect()
+            ->route('usuarios.index')
+            ->with('success', 'Usuário excluído com sucesso');
+    }
 }
