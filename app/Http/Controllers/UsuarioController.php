@@ -46,4 +46,41 @@ class UsuarioController extends Controller
     public function create() {
         return view('usuarios.create');
     }
+
+    public function edit(User $usuario) {
+        return view('usuarios.edit', compact('usuario'));
+    }
+
+
+    public function update(Request $request, User $usuario) {
+
+        $dados = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email,' . $usuario->id,
+            'senha' => 'nullable|string|min:6|confirmed',
+            'tipo' => 'required|in:administrador,profissional',
+        ]);
+
+        DB::transaction(function () use ($dados, $usuario) {
+            if (!empty($dados['senha'])) {
+                $dados['password'] = $dados['senha'];
+            }
+
+            unset($dados['senha']);
+
+            $usuario->update($dados);
+
+            if ($usuario->tipo === 'profissional') {
+                $usuario->profissional()->firstOrCreate([]);
+            } else {
+                $usuario->profissional()->delete();
+            }
+
+        });
+
+        return redirect()
+            ->route('usuarios.index')
+            ->with('success', 'Usuário atualizado com sucesso!');
+    }
+
 }
