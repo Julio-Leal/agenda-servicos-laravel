@@ -87,20 +87,17 @@
             <div class="form-group">
                 <label for="tipo">Tipo de usuário</label>
                 <select id="tipo" name="tipo" required class="combo-box">
-                    <option value="">Selecione</option>
-
-                    <option
-                        value="administrador"
-                        @selected(old('tipo') === 'administrador')
-                    >
-                        Administrador
-                    </option>
-
                     <option
                         value="profissional"
                         @selected(old('tipo') === 'profissional')
                     >
                         Profissional
+                    </option>
+                    <option
+                        value="administrador"
+                        @selected(old('tipo') === 'administrador')
+                    >
+                        Administrador
                     </option>
                 </select>
 
