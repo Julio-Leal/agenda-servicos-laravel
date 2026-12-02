@@ -1,64 +1,110 @@
-
 @extends('layouts.app')
 
-@section('title', 'Gerenciamento de usuários | AgendaPro')
+@section('title', 'Usuários | AgendaPro')
 
 @section('content')
 
-    <section class="usuarios">
+<header class="page-header">
+    <div>
+        <h1>Usuários</h1>
+        <p>
+            Gerencie os usuários cadastrados no estabelecimento.
+        </p>
+    </div>
 
-        <div class="usuarios__header">
-            <div>
-                <h1>Gerenciamento de usuários</h1>
-                <p>Gerencie as contas de acesso ao sistema.</p>
+    <a
+        href="{{ route('usuarios.create') }}"
+        class="primary-button"
+    >
+        + Novo usuário
+    </a>
+</header>
+
+@if (session('success'))
+    <div role="alert">
+        {{ session('success') }}
+    </div>
+@endif
+
+<section class="content-card">
+
+    <div class="content-card__header">
+        <div>
+            <h2>Usuários cadastrados</h2>
+            <p>
+                Lista de usuários do sistema.
+            </p>
+        </div>
+    </div>
+
+    @if ($usuarios->isEmpty())
+
+        <div class="empty-state">
+            <div class="empty-state__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="8" r="3"></circle>
+                    <path d="M5 20a7 7 0 0 1 14 0"></path>
+                </svg>
             </div>
 
-            <a href="#" class="usuarios__button">
-                Cadastrar usuário
-            </a>
+            <h3>Nenhum usuário cadastrado</h3>
+
+            <p>
+                Ainda não existem usuários cadastrados no sistema.
+            </p>
         </div>
 
-        <div class="usuarios__content">
+    @else
 
-            <div class="usuarios__table-header">
-                <h2>Usuários cadastrados</h2>
-                <span>Total: {{ $usuarios->count() }}</span>
-            </div>
-
-            <table class="usuarios__table">
+        <div class="table-container">
+            <table>
                 <thead>
                     <tr>
                         <th>Nome</th>
                         <th>E-mail</th>
-                        <th>Tipo de usuário</th>
+                        <th>Tipo</th>
                         <th>Ações</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    @forelse ($usuarios as $usuario)
+                    @foreach ($usuarios as $usuario)
                         <tr>
                             <td>{{ $usuario->name }}</td>
                             <td>{{ $usuario->email }}</td>
+                            <td>{{ ucfirst($usuario->tipo) }}</td>
+
                             <td>
-                                {{ ucfirst($usuario->tipo) }}
-                            </td>
-                            <td>
-                                <a href="#">Editar</a>
+                                <a
+                                    href="{{ route('usuarios.edit', $usuario) }}"
+                                    class="secondary-button"
+                                >
+                                    Editar
+                                </a>
+
+                                <form
+                                    method="POST"
+                                    action="{{ route('usuarios.destroy', $usuario) }}"
+                                >
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button
+                                        type="submit"
+                                        class="secondary-button"
+                                    >
+                                        Excluir
+                                    </button>
+                                </form>
                             </td>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="4">
-                                Nenhum usuário cadastrado.
-                            </td>
-                        </tr>
-                    @endforelse
+                    @endforeach
                 </tbody>
             </table>
-
         </div>
 
-    </section>
+    @endif
+
+</section>
 
 @endsection
