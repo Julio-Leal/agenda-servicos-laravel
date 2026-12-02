@@ -566,7 +566,7 @@ a {
 
 .table-container th {
     padding: 14px 16px;
-    text-align: left;
+    text-align: center; /*alterado*/
     font-size: 13px;
     font-weight: 600;
     color: #6b7280;
@@ -578,12 +578,27 @@ a {
     padding: 16px;
     font-size: 14px;
     color: #374151;
+    text-align: left; /*alterado*/
     border-bottom: 1px solid #e5e7eb;
+}
+
+/*add*/
+.table-container thead th {
+    text-align: center  ;
 }
 
 .table-container tbody tr:last-child td {
     border-bottom: none;
 }
+
+/*implementado*/
+.table-container td:last-child {
+    background-color: transparent;
+    display: flex;
+    justify-content: left;
+    gap: 5px;
+}
+/*implementado*/
 
 .table-container tbody tr:hover {
     background-color: #f9fafb;
