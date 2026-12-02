@@ -21,5 +21,8 @@ Route::middleware('auth')->group(function () {
         
         Route::post('/usuarios', [UsuarioController::class, 'store'])
             ->name('usuarios.store');
+
+        Route::get('/usuarios/create', [UsuarioController::class, 'create'])
+            ->name('usuarios.create');
     });
 });
