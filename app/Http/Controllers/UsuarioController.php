@@ -42,4 +42,8 @@ class UsuarioController extends Controller
             ->route('usuarios.index')
             ->with('success', 'Usuário cadastrado com sucesso!');
     }
+
+    public function create() {
+        return view('usuarios.create');
+    }
 }
