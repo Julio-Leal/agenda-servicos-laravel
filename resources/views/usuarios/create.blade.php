@@ -55,30 +55,7 @@
                 @enderror
             </div>
 
-            <div class="form-group">
-                <label for="tipo">Tipo de usuário</label>
-                <select id="tipo" name="tipo" required>
-                    <option value="">Selecione</option>
-
-                    <option
-                        value="administrador"
-                        @selected(old('tipo') === 'administrador')
-                    >
-                        Administrador
-                    </option>
-
-                    <option
-                        value="profissional"
-                        @selected(old('tipo') === 'profissional')
-                    >
-                        Profissional
-                    </option>
-                </select>
-
-                @error('tipo')
-                    <p>{{ $message }}</p>
-                @enderror
-            </div>
+            
 
             <div class="form-group">
                 <label for="senha">Senha</label>
@@ -107,6 +84,31 @@
                 >
             </div>
 
+            <div class="form-group">
+                <label for="tipo">Tipo de usuário</label>
+                <select id="tipo" name="tipo" required class="combo-box">
+                    <option value="">Selecione</option>
+
+                    <option
+                        value="administrador"
+                        @selected(old('tipo') === 'administrador')
+                    >
+                        Administrador
+                    </option>
+
+                    <option
+                        value="profissional"
+                        @selected(old('tipo') === 'profissional')
+                    >
+                        Profissional
+                    </option>
+                </select>
+
+                @error('tipo')
+                    <p>{{ $message }}</p>
+                @enderror
+            </div>
+
         </div>
 
         <div class="form-actions">
@@ -117,7 +119,7 @@
 
             <a
                 href="{{ route('usuarios.index') }}"
-                class="secondary-button"
+                class="secondary-button delete"
             >
                 Cancelar
             </a>
