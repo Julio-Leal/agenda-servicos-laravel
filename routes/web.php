@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\ServicoController;
 
 use Illuminate\Support\Facades\Route;
 
@@ -36,5 +37,8 @@ Route::middleware('auth')->group(function () {
         
         Route::delete('/usuarios/{usuario}', [UsuarioController::class, 'destroy'])
             ->name('usuarios.destroy');
+        
+        Route::get('/servicos', [ServicoController::class, 'index'])
+            ->name('servicos.index');
     });
 });
