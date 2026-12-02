@@ -663,6 +663,17 @@ a {
     background-color: var(--dashboard-delete-selected);
 }
 
+.combo-box {
+    display: inline-flex;
+    padding: 10px 18px;
+    border: 1px solid var(--dashboard-text);
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
 
 
 /*
