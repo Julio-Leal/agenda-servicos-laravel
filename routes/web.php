@@ -40,5 +40,11 @@ Route::middleware('auth')->group(function () {
         
         Route::get('/servicos', [ServicoController::class, 'index'])
             ->name('servicos.index');
+
+        Route::get('/servicos/create', [ServicoController::class, 'create'])
+            ->name('servicos.create');
+
+        Route::post('/servicos', [ServicoController::class, 'store'])
+            ->name('servicos.store');
     });
 });
