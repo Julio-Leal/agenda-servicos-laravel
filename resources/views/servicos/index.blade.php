@@ -82,7 +82,7 @@
                             </td>
                             <td>
                                 <a
-                                    href="#"
+                                    href="{{ route('servicos.edit', $servico) }}"
                                     class="secondary-button edit"
                                 >
                                     Editar
