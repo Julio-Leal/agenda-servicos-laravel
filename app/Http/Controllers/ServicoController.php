@@ -14,4 +14,23 @@ class ServicoController extends Controller
 
         return view('servicos.index', compact('servicos'));
     }
+
+    public function create() {
+        return view('servicos.create');
+    }
+
+    public function store(Request $request) {
+        $dados = $request->validate([
+            'nome' => 'required|string|max:100',
+            'descricao' => 'nullable|string',
+            'duracao' => 'required|integer|min:1',
+            'preco' => 'required|numeric|min:0',
+        ]);
+
+        Servico::create($dados);
+
+        return redirect()
+            ->route('servicos.index')
+            ->with('success', 'Serviço cadastrado com sucesso!');
+    }
 }
