@@ -3,6 +3,7 @@
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\ServicoController;
+use App\Http\Controllers\ProfissionalController;
 
 use Illuminate\Support\Facades\Route;
 
@@ -53,5 +54,13 @@ Route::middleware('auth')->group(function () {
         Route::put('/servicos/{servico}', [ServicoController::class, 'update'])
             ->name('servicos.update');
 
+        Route::get('/profissionais', [ProfissionalController::class, 'index'])
+            ->name('profissionais.index');
+
+        Route::get('/profissionais/{profissional}/edit', [ProfissionalController::class, 'edit'])
+            ->name('profissionais.edit');
+
+        Route::put('/profissionais/{profissional}', [ProfissionalController::class, 'update'])
+            ->name('profissionais.update');
     });
 });
