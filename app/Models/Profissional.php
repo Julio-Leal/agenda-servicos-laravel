@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany; 
 
 class Profissional extends Model
 {
@@ -30,5 +31,10 @@ class Profissional extends Model
         return [
             'ativo' => 'boolean',
         ];
+    }
+
+    public function horarios(): HasMany
+    {
+        return $this->hasMany(HorarioProfissional::class);
     }
 }
