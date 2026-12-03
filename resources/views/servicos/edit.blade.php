@@ -100,7 +100,7 @@
         <div class="form-actions">
             <a
                 href="{{ route('servicos.index') }}"
-                class="secondary-button"
+                class="secondary-button delete"
             >
                 Cancelar
             </a>
