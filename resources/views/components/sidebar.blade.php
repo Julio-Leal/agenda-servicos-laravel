@@ -30,7 +30,7 @@
             <span>Agenda</span>
         </a>
 
-        <a href="#" class="nav-item" data-pagina="servicos">
+        <a href="{{ route('servicos.index') }}" class="nav-item" data-pagina="servicos">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <rect x="5" y="4" width="14" height="17" rx="2"></rect>
                 <path d="M9 4v3M15 4v3M5 10h14"></path>
