@@ -39,7 +39,7 @@
             <span>Serviços</span>
         </a>
 
-        <a href="#" class="nav-item" data-pagina="profissionais">
+        <a href="{{ route('profissionais.index') }}" class="nav-item" data-pagina="profissionais">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"></path>
                 <circle cx="9.5" cy="7" r="3"></circle>
