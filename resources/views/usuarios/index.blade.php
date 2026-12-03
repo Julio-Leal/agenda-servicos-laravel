@@ -83,7 +83,7 @@
                             <td>
                                 <a
                                     href="{{ route('usuarios.edit', $usuario) }}"
-                                    class="secondary-button edit"
+                                    class="primary-button"
                                 >
                                     Editar
                                 </a>
