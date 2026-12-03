@@ -98,10 +98,57 @@
             </div>
 
         </div>
+
+        {{-- add now --}}
+        <div class="form-section">
+
+            <div class="form-section__header">
+                <h3>Serviços oferecidos</h3>
+                <p>
+                    Selecione os serviços que este profissional está habilitado a realizar.
+                </p>
+            </div>
+
+            @if ($servicos->isEmpty())
+                <p>Nenhum serviço ativo disponível para associação.</p>
+            @else
+                <div class="servicos-checkbox-grid">
+
+                    @foreach ($servicos as $servico)
+                        <label class="servico-checkbox">
+
+                            <input
+                                type="checkbox"
+                                name="servicos[]"
+                                value="{{ $servico->id }}"
+                                {{ $profissional->servicos->contains('id', $servico->id) ? 'checked' : '' }}
+                            >
+
+                            <span class="servico-checkbox__content">
+                                <span class="servico-checkbox__name">
+                                    {{ $servico->nome }}
+                                </span>
+
+                                <span class="servico-checkbox__details">
+                                    {{ $servico->duracao }} minutos
+                                    ·
+                                    R$ {{ number_format($servico->preco, 2, ',', '.') }}
+                                </span>
+                            </span>
+
+                        </label>
+                    @endforeach
+
+                </div>
+            @endif
+
+        </div>
+        {{-- add now --}}
+
         <div class="form-actions">
             <a
                 href="{{ route('profissionais.index') }}"
-                class="secondary-button"
+                class="secondary-button delete"
             >
                 Cancelar
             </a>
