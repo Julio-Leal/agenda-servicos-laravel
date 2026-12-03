@@ -46,5 +46,12 @@ Route::middleware('auth')->group(function () {
 
         Route::post('/servicos', [ServicoController::class, 'store'])
             ->name('servicos.store');
+
+        Route::get('/servicos/{servico}/edit', [ServicoController::class, 'edit'])
+            ->name('servicos.edit');
+    
+        Route::put('/servicos/{servico}', [ServicoController::class, 'update'])
+            ->name('servicos.update');
+
     });
 });
