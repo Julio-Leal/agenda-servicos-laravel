@@ -578,7 +578,7 @@ a {
     padding: 16px;
     font-size: 14px;
     color: #374151;
-    text-align: left; /*alterado*/
+    text-align: center; /*alterado*/
     border-bottom: 1px solid #e5e7eb;
 }
 
@@ -595,7 +595,7 @@ a {
 .table-container td:last-child {
     background-color: transparent;
     display: flex;
-    justify-content: left;
+    justify-content: center;
     gap: 5px;
 }
 /*implementado*/
