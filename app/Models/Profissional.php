@@ -9,7 +9,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class Profissional extends Model
 {
     protected $table = 'profissionais';
-    protected $fillable = ['user_id'];
+    protected $fillable = [
+        'user_id',
+        'telefone',
+        'especialidade',
+        'ativo',
+    ];
     public function user(): BelongsTo {
         return $this->belongsTo(User::class);
     }
@@ -21,4 +26,9 @@ class Profissional extends Model
         )->withTimestamps();
     }
     
+    protected function casts(): array {
+        return [
+            'ativo' => 'boolean',
+        ];
+    }
 }
