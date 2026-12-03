@@ -19,6 +19,7 @@
     --dashboard-delete: #FEE2E2;
     --dashboard-delete-selected:rgb(255, 175, 175);
     --text-delete: #EF4444;
+    --delete-selected:rgba(240, 0, 0, 0.781);
 }
 
 /* 
@@ -604,6 +605,29 @@ a {
     background-color: #f9fafb;
 }
 
+
+/*
+   STATUS DOS REGISTROS
+*/
+
+.status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status--ativo {
+    color: #059669;
+    background-color: #D1FAE5;
+}
+
+.status--inativo {
+    color: #DC2626;
+    background-color: #FEE2E2;
+}
+
 /*
    Formulários
 */
@@ -666,8 +690,8 @@ a {
 }
 
 .secondary-button.delete {
-    background-color: var(--dashboard-delete);
-    color: var(--text-delete);
+    background-color: var(--text-delete);
+    color: var(--dashboard-primary-light);
 }
 
 .secondary-button.edit:hover {
@@ -675,7 +699,7 @@ a {
 }
 
 .secondary-button.delete:hover {
-    background-color: var(--dashboard-delete-selected);
+    background-color: var(--delete-selected);
 }
 
 .combo-box {
