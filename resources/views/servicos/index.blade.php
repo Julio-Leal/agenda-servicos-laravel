@@ -78,12 +78,16 @@
                                 ) }}
                             </td>
                             <td>
-                                {{ $servico->ativo ? 'Ativo' : 'Inativo' }}
+                                @if ($servico->ativo)
+                                    <span class="status status--ativo">Ativo</span>
+                                @else
+                                    <span class="status status--inativo">Inativo</span>
+                                @endif
                             </td>
                             <td>
                                 <a
                                     href="{{ route('servicos.edit', $servico) }}"
-                                    class="secondary-button edit"
+                                    class="primary-button"
                                 >
                                     Editar
                                 </a>
