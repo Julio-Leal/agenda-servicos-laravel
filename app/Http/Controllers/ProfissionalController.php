@@ -7,7 +7,7 @@ use App\Models\Profissional;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use App\Models\Servico;
-use APP\Models\User;
+use App\Models\User;
 
 class ProfissionalController extends Controller {
 
@@ -24,20 +24,17 @@ class ProfissionalController extends Controller {
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email',
             'senha' => 'required|string|min:6|confirmed',
-            'tipo' => 'required|in:administrador,profissional',
         ]);
 
         DB::transaction(function () use ($dados) {
             $usuario = User::create([
                 'name' => $dados['name'],
                 'email' => $dados['email'],
-                'tipo' => $dados['tipo'],
+                'tipo' =>  'profissional',
                 'password' => $dados['senha'],
             ]);
 
-            if($usuario->tipo === 'profissional') {
-                $usuario->profissional()->create([]);
-            }
+            $usuario->profissional()->create([]);
 
         });
 
