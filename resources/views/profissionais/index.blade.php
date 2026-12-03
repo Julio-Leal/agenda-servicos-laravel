@@ -13,7 +13,7 @@
     </div>
 
     <a 
-        href="{{ route('usuarios.create') }}"
+        href="{{ route('profissionais.create') }}"
         class="primary-button"
     >
         + Novo profissional
