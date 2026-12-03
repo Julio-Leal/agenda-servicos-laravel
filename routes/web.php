@@ -57,6 +57,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/profissionais', [ProfissionalController::class, 'index'])
             ->name('profissionais.index');
 
+        Route::post('/profissionais', [ProfissionalController::class, 'store'])
+            ->name('profissionais.store');
+
+        Route::get('/profissionais/create', [ProfissionalController::class, 'create'])
+            ->name('profissionais.create');
+
         Route::get('/profissionais/{profissional}/edit', [ProfissionalController::class, 'edit'])
             ->name('profissionais.edit');
 
